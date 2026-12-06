@@ -1,0 +1,4 @@
+task,frequency_per_week,minutes_per_run,automatable_percent,implementation_hours
+Prepare weekly report,1,120,60,5
+Sort routine emails,5,20,50,2
+Copy data between spreadsheets,3,15,80,1.5
