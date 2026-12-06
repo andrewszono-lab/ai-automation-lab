@@ -1,0 +1,26 @@
+[
+  {
+    "task": "Prepare weekly report",
+    "frequency_per_week": 1,
+    "minutes_per_run": 120,
+    "hourly_rate": 25,
+    "automatable_percent": 60,
+    "success_rate_percent": 90,
+    "review_minutes_per_run": 10,
+    "implementation_hours": 5,
+    "software_cost_per_month": 15,
+    "maintenance_hours_per_month": 0.5
+  },
+  {
+    "task": "Sort routine emails",
+    "frequency_per_week": 5,
+    "minutes_per_run": 20,
+    "hourly_rate": 20,
+    "automatable_percent": 50,
+    "success_rate_percent": 95,
+    "review_minutes_per_run": 2,
+    "implementation_hours": 2,
+    "software_cost_per_month": 10,
+    "maintenance_hours_per_month": 0.25
+  }
+]

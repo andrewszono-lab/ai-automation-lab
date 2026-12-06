@@ -16,7 +16,7 @@ The runtime has no third-party dependencies.
 workflow-roi examples/workflows.csv
 workflow-roi examples/workflows.csv --format json --output estimate.json
 workflow-roi examples/workflows.csv --format csv --output estimate.csv
-workflow-roi workflows.json --input-format json --format text
+workflow-roi examples/workflows.json --format text
 ```
 
 You can also run without installing the console command:
@@ -43,6 +43,8 @@ Every CSV row or JSON object must contain:
 | `implementation_hours` | One-time implementation effort |
 | `software_cost_per_month` | Recurring software cost |
 | `maintenance_hours_per_month` | Ongoing monthly maintenance effort |
+
+A JSON Schema is provided at [schemas/workflows.schema.json](../schemas/workflows.schema.json). The CLI validates input values itself and does not require a JSON Schema validator at runtime.
 
 The hourly rate and software cost must use the same currency unit. The tool does not infer or convert currencies. The bundled example values are synthetic.
 

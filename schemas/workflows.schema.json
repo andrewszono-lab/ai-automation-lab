@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/andrewszono-lab/ai-automation-lab/blob/main/schemas/workflows.schema.json",
+  "title": "Workflow ROI input",
+  "description": "A list of workflow assumptions accepted by Workflow ROI Toolkit.",
+  "type": "array",
+  "minItems": 1,
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "task",
+      "frequency_per_week",
+      "minutes_per_run",
+      "hourly_rate",
+      "automatable_percent",
+      "success_rate_percent",
+      "review_minutes_per_run",
+      "implementation_hours",
+      "software_cost_per_month",
+      "maintenance_hours_per_month"
+    ],
+    "properties": {
+      "task": { "type": "string", "minLength": 1 },
+      "frequency_per_week": { "type": "number", "minimum": 0 },
+      "minutes_per_run": { "type": "number", "exclusiveMinimum": 0 },
+      "hourly_rate": { "type": "number", "minimum": 0 },
+      "automatable_percent": { "type": "number", "minimum": 0, "maximum": 100 },
+      "success_rate_percent": { "type": "number", "minimum": 0, "maximum": 100 },
+      "review_minutes_per_run": { "type": "number", "minimum": 0 },
+      "implementation_hours": { "type": "number", "minimum": 0 },
+      "software_cost_per_month": { "type": "number", "minimum": 0 },
+      "maintenance_hours_per_month": { "type": "number", "minimum": 0 }
+    }
+  }
+}

@@ -37,15 +37,16 @@ python -m pip install -e .
 workflow-roi examples/workflows.csv
 ```
 
-Export machine-readable JSON:
+Use the bundled JSON input:
+
+```bash
+workflow-roi examples/workflows.json --format json
+```
+
+Export machine-readable output:
 
 ```bash
 workflow-roi examples/workflows.csv --format json --output estimate.json
-```
-
-Export per-workflow results as CSV:
-
-```bash
 workflow-roi examples/workflows.csv --format csv --output estimate.csv
 ```
 
@@ -61,23 +62,26 @@ Run the test suite:
 python -m unittest discover -s tests -v
 ```
 
-## Example
+## Example data and schema
 
-The repository includes [illustrative sample data](examples/workflows.csv). The numbers are synthetic and do not represent a customer or a measured deployment.
+The sample CSV and JSON files use synthetic values and do not represent a customer or measured deployment. The JSON input contract is documented in [schemas/workflows.schema.json](schemas/workflows.schema.json).
+
+## Calculation model
 
 A simplified per-occurrence calculation is:
 
 `net minutes saved = manual minutes × automation share × success rate − human review minutes`
 
-The full model includes frequency, implementation effort, software cost, maintenance effort, and portfolio-level calculations. See [the methodology](docs/METHODOLOGY.md) before using the output.
+The full model includes frequency, implementation effort, software cost, maintenance effort, and portfolio-level calculations. See [the methodology](docs/METHODOLOGY.md) and [user guide](docs/workflow-roi-estimator.md) before relying on estimates.
 
 ## Repository map
 
 ```text
 src/workflow_roi/       Package, calculations, input/output, and CLI
 tests/                  Unit and command-line tests
-examples/               Synthetic example input
-docs/                   User guide, methodology, and readiness checklist
+examples/               Synthetic CSV and JSON inputs
+schemas/                Machine-readable JSON input schema
+docs/                   User guide, methodology, architecture, validation
 .github/workflows/      Multi-version continuous integration
 ```
 
@@ -103,6 +107,8 @@ The current tool runs locally and does not transmit input files. Do not commit c
 
 - [Roadmap](ROADMAP.md)
 - [Changelog](CHANGELOG.md)
+- [Architecture](docs/ARCHITECTURE.md)
+- [Pilot validation plan](docs/validation-plan.md)
 
 ## License
 
