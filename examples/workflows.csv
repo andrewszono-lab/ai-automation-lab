@@ -1,4 +1,4 @@
-task,frequency_per_week,minutes_per_run,automatable_percent,implementation_hours
-Prepare weekly report,1,120,60,5
-Sort routine emails,5,20,50,2
-Copy data between spreadsheets,3,15,80,1.5
+task,frequency_per_week,minutes_per_run,hourly_rate,automatable_percent,success_rate_percent,review_minutes_per_run,implementation_hours,software_cost_per_month,maintenance_hours_per_month
+Prepare weekly report,1,120,25,60,90,10,5,15,0.5
+Sort routine emails,5,20,20,50,95,2,2,10,0.25
+Copy data between spreadsheets,3,15,18,80,98,1,1.5,5,0.1

@@ -1,33 +1,58 @@
 # AI & Automation Lab
 
-An independent project exploring practical applications of artificial intelligence, workflow automation, and lightweight digital tools.
+**A practical open-source workbench for evaluating workflow automation with transparent assumptions.**
 
-**Status:** Early-stage, with an initial working prototype. This repository is a public workbench: experiments are documented as they are built, tested, and evaluated.
+[![Quality checks](https://github.com/andrewszono-lab/ai-automation-lab/actions/workflows/tests.yml/badge.svg)](https://github.com/andrewszono-lab/ai-automation-lab/actions/workflows/tests.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Python 3.10–3.13](https://img.shields.io/badge/python-3.10%E2%80%933.13-blue.svg)](pyproject.toml)
 
-## The problem we are exploring
+AI & Automation Lab explores how AI and automation can be turned into dependable, measurable workflows. Its first maintained tool, **Workflow ROI Toolkit**, helps individuals and small teams compare recurring tasks before investing in automation.
 
-AI tools are increasingly capable, but turning them into dependable workflows is still difficult. Individuals and small teams often work across fragmented tools, repeat manual tasks, and lack a simple way to decide which processes are worth automating.
+> **Project maturity: Alpha.** This repository contains an installable Python package, a working command-line tool, automated tests, and public documentation. It does not currently claim production adoption, customer results, package downloads, or external contributors.
 
-This lab explores that gap through small, understandable experiments. The goal is to connect a real operational problem to a testable solution, then document what works, what does not, and what should happen next.
+## The problem
 
-## First prototype: Workflow ROI Estimator
+Time-only automation estimates can be misleading. A process may require human review, fail and fall back to manual work, incur implementation effort, or create recurring software and maintenance costs. Ignoring these factors can make an automation opportunity look better than it is.
 
-The first prototype is a lightweight, local Python command-line tool. It estimates the potential weekly time saved by automating recurring tasks and calculates a simple break-even period based on an implementation-effort estimate.
+Workflow ROI Toolkit makes those assumptions explicit and reproducible. It is designed to help prioritize small experiments—not to make an investment or staffing decision automatically.
 
-It is deliberately transparent: it performs arithmetic on user-provided assumptions, does not connect to external services, and does not claim that estimated savings will necessarily be achieved.
+## What the toolkit does
 
-### Quick start
+- Estimates baseline workload and net time saved per week and month.
+- Includes automation scope, successful completion rate, and human review effort.
+- Includes one-time implementation effort, recurring software cost, and maintenance effort.
+- Calculates gross monthly labour value, monthly net benefit, simple payback, and first-year net benefit and ROI.
+- Aggregates multiple workflows using combined cash flows.
+- Reads CSV or JSON and writes text, CSV, or JSON.
+- Runs locally with Python's standard library; input files are not sent to a remote service.
 
-Requires Python 3.10 or newer. No third-party packages are needed.
+## Quick start
+
+Requires Python 3.10 or newer.
 
 ```bash
-python tools/workflow_roi.py examples/workflows.csv
+git clone https://github.com/andrewszono-lab/ai-automation-lab.git
+cd ai-automation-lab
+python -m pip install -e .
+workflow-roi examples/workflows.csv
 ```
 
-To save the results to a CSV file:
+Export machine-readable JSON:
 
 ```bash
-python tools/workflow_roi.py examples/workflows.csv --output results.csv
+workflow-roi examples/workflows.csv --format json --output estimate.json
+```
+
+Export per-workflow results as CSV:
+
+```bash
+workflow-roi examples/workflows.csv --format csv --output estimate.csv
+```
+
+Run without installing the console command:
+
+```bash
+PYTHONPATH=src python -m workflow_roi examples/workflows.csv
 ```
 
 Run the test suite:
@@ -36,43 +61,49 @@ Run the test suite:
 python -m unittest discover -s tests -v
 ```
 
-Read [the prototype guide](docs/workflow-roi-estimator.md) for input definitions, assumptions, and limitations.
+## Example
 
-## Focus areas
+The repository includes [illustrative sample data](examples/workflows.csv). The numbers are synthetic and do not represent a customer or a measured deployment.
 
-- **Applied AI:** identify practical use cases where AI can improve an existing process.
-- **Workflow automation:** reduce repetitive work while preserving human oversight.
-- **Digital prototypes:** build small tools that test a clearly scoped problem.
-- **Evaluation:** define measurable outcomes and compare assumptions with observed results.
-- **Documentation:** publish reproducible instructions, decisions, limitations, and lessons learned.
+A simplified per-occurrence calculation is:
 
-## Principles
+`net minutes saved = manual minutes × automation share × success rate − human review minutes`
 
-1. Start with a clearly described problem, not a technology looking for a use.
-2. Make assumptions visible and distinguish estimates from measured results.
-3. Prefer small experiments that can be reproduced and tested.
-4. Keep humans responsible for consequential decisions.
-5. Minimize data collection and never commit credentials or private information.
-6. Document failure cases and limitations alongside successful outcomes.
+The full model includes frequency, implementation effort, software cost, maintenance effort, and portfolio-level calculations. See [the methodology](docs/METHODOLOGY.md) before using the output.
+
+## Repository map
+
+```text
+src/workflow_roi/       Package, calculations, input/output, and CLI
+tests/                  Unit and command-line tests
+examples/               Synthetic example input
+docs/                   User guide, methodology, and readiness checklist
+.github/workflows/      Multi-version continuous integration
+```
+
+## Responsible use
+
+This tool is a planning aid, not accounting software, financial advice, or a forecast. Results depend on assumptions supplied by the user. Validate them with a controlled pilot. Negative time savings remain visible rather than being hidden. Review [the automation readiness checklist](docs/automation-readiness-checklist.md), especially for workflows involving sensitive data or consequential actions.
 
 ## Project status and impact
 
-The repository is at an early stage. The initial contribution is an open, reproducible workflow-estimation tool and the documentation needed to evaluate it. There are no verified download, adoption, or user figures being claimed at this stage.
+The project is in alpha and is building its first public utility. Its current, verifiable contribution is an installable local tool with documented formulas, input validation, automated tests, and a reproducible CI workflow.
 
-Impact will be assessed through practical indicators such as reproducible usage, issues and feedback, external contributions, test coverage, and documented results from real-world evaluations.
-
-## Roadmap
-
-See [ROADMAP.md](ROADMAP.md) for planned work and completion criteria.
+Reach and practical impact will be reported only when evidence exists. Views, stars, clones, downloads, active users, external contributors, and measured time savings are distinct metrics and will not be conflated. See [measurement policy](docs/MEASUREMENT.md).
 
 ## Contributing
 
-Bug reports, documentation improvements, and carefully scoped feature suggestions are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) before opening an issue or pull request.
+Issues and focused pull requests are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md) first. Bug reports should include a minimal example with synthetic data and the Python version.
 
 ## Security
 
-Please do not publish secrets, access tokens, private customer data, or sensitive operational information. See [SECURITY.md](SECURITY.md).
+The current tool runs locally and does not transmit input files. Do not commit credentials or private operational data. See [SECURITY.md](SECURITY.md).
+
+## Roadmap and changes
+
+- [Roadmap](ROADMAP.md)
+- [Changelog](CHANGELOG.md)
 
 ## License
 
-The project is licensed under the MIT License. See [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE).

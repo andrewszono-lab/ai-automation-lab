@@ -1,34 +1,27 @@
 # Contributing
 
-Thank you for considering a contribution to AI & Automation Lab.
-
-The project is in an early stage. Contributions that improve clarity, correctness, reproducibility, and practical usefulness are especially valuable.
+Thank you for considering a contribution to AI & Automation Lab. The project is in alpha; improvements to correctness, reproducibility, documentation, and practical usefulness are especially valuable.
 
 ## Ways to contribute
 
-- Report a reproducible bug or confusing behavior.
-- Suggest a narrowly scoped use case.
-- Improve documentation or examples.
+- Report a reproducible bug with a minimal synthetic example.
+- Suggest a clearly scoped workflow use case.
+- Improve documentation or sample data.
 - Add tests for expected behavior and edge cases.
-- Submit a small prototype with setup instructions and clearly stated limitations.
+- Submit a focused change with a clear rationale and acceptance criteria.
 
 ## Before opening an issue
 
-Please include:
-- The problem you are trying to solve.
-- The context and constraints.
-- Steps to reproduce, where relevant.
-- Expected behavior and actual behavior.
-- Any privacy or safety considerations.
-
-Do not include secrets, personal data, customer records, or confidential information.
+Please include the problem, context, expected behavior, actual behavior, reproduction steps, Python version, and relevant privacy or safety considerations. Never publish secrets, personal data, customer records, or confidential material.
 
 ## Pull requests
 
 1. Keep changes focused and explain the motivation.
-2. Add or update tests for behavior changes.
+2. Add or update tests for behavioral changes.
 3. Update documentation when inputs, outputs, or assumptions change.
 4. Run `python -m unittest discover -s tests -v`.
-5. Describe limitations and any manual testing performed.
+5. Explain limitations and manual verification performed.
 
-By contributing, you agree that your contributions may be distributed under the repository's MIT License.
+Contributions are licensed under the repository's MIT License. By submitting a contribution, you confirm that you have the right to submit it under that license.
+
+Please follow the [Code of Conduct](CODE_OF_CONDUCT.md).

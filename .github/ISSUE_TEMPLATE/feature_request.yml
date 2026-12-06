@@ -1,0 +1,23 @@
+name: Feature request
+description: Suggest a focused capability with a clear use case.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem or workflow would this address?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Describe the smallest useful change
+    validations:
+      required: true
+  - type: textarea
+    id: validation
+    attributes:
+      label: How should the change be tested?
+    validations:
+      required: true

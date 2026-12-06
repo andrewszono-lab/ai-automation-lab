@@ -1,36 +1,30 @@
 # Roadmap
 
-This roadmap is a working plan, not a claim that future work is already complete. Items move to done only when the stated outcome can be checked in the repository.
+A task is marked complete only when its outcome can be inspected in the repository.
 
-## Phase 1 — Public foundation
+## Completed
+- [x] Publish project scope, MIT license, contribution and security guidance.
+- [x] Build a local, dependency-free command-line estimator.
+- [x] Account for automation scope, success rate, and human review.
+- [x] Include implementation, recurring software, and maintenance costs.
+- [x] Add portfolio aggregation and machine-readable outputs.
+- [x] Add validation, unit tests, and multi-version CI.
+- [x] Document formulas, assumptions, exclusions, and readiness checks.
 
-- [x] Publish project purpose, scope, and working principles.
-- [x] Add a documented, dependency-free workflow estimation prototype.
-- [x] Add sample data and automated unit tests.
-- [x] Document assumptions and limitations.
-- [ ] Add a usage example based on a clearly labelled, fictional scenario.
+## Next: validation
+- [ ] Invite review of calculation assumptions and edge cases.
+- [ ] Run a low-risk pilot using consented, anonymized workflow data.
+- [ ] Compare estimated and observed time, exceptions, and operating costs.
+- [ ] Publish the method and findings, including negative or inconclusive outcomes.
+- [ ] Revise the model only when evidence supports a change.
 
-## Phase 2 — Validate the first use case
-
-- [ ] Collect feedback on the CSV input format and output usefulness.
-- [ ] Test the estimator with anonymized, consented workflow data.
-- [ ] Compare estimated savings with results from a limited pilot.
-- [ ] Document sources of error and update the calculation model where evidence supports it.
-
-## Phase 3 — Explore responsible automation
-
-- [ ] Define criteria for deciding when a workflow is suitable for automation.
-- [ ] Prototype one low-risk workflow with human review and a clear fallback.
-- [ ] Document privacy, security, and failure-handling requirements.
-- [ ] Add integration tests where an external integration is introduced.
-
-## Phase 4 — Community and maintainability
-
-- [ ] Improve onboarding based on contributor feedback.
-- [ ] Publish reproducible experiment reports.
-- [ ] Welcome external issues and pull requests.
-- [ ] Review dependencies, documentation, and security practices regularly.
+## Later: ecosystem contribution
+- [ ] Add a machine-readable JSON Schema for input files.
+- [ ] Add property-based tests if a test dependency is adopted.
+- [ ] Publish versioned releases after the CLI and schema stabilize.
+- [ ] Add examples contributed by external users with clear provenance.
+- [ ] Review and maintain public issues and pull requests.
 
 ## Prioritization
 
-New work should have a clearly stated problem, a user or workflow it serves, an expected outcome, and a way to evaluate success. High-impact or irreversible automation should retain human approval.
+Work should solve a documented problem, be reproducible, and have an observable acceptance criterion. High-impact or irreversible automation must retain appropriate human approval.

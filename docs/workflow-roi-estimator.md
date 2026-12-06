@@ -1,62 +1,61 @@
-# Workflow ROI Estimator
+# Workflow ROI Toolkit: user guide
 
-## Purpose
+## Installation
 
-The Workflow ROI Estimator is a small command-line planning tool. It helps compare recurring tasks by estimating how much time might be saved if a portion of each task were automated.
-
-It is intentionally simple, dependency-free, and transparent about its assumptions.
-
-## Input format
-
-Provide a UTF-8 CSV with these columns:
-
-| Column | Meaning | Constraint |
-|---|---|---|
-| `task` | Short task name | Required, non-empty |
-| `frequency_per_week` | Number of times the task occurs per week | 0 or greater |
-| `minutes_per_run` | Minutes spent each time | Greater than 0 |
-| `automatable_percent` | Estimated share of task time that could be automated | 0–100 |
-| `implementation_hours` | Estimated one-time implementation effort | 0 or greater |
-
-A sample input file is available at [examples/workflows.csv](../examples/workflows.csv).
-
-## Calculations
-
-For each task:
-
-`estimated_hours_saved_per_week = frequency_per_week × minutes_per_run ÷ 60 × automatable_percent ÷ 100`
-
-`estimated_break_even_weeks = implementation_hours ÷ estimated_hours_saved_per_week`
-
-If estimated weekly savings are zero, break-even is reported as `not_applicable`.
-
-Results are sorted by estimated weekly time savings, from highest to lowest.
-
-## Run it
+Requires Python 3.10 or newer. From a local checkout:
 
 ```bash
-python tools/workflow_roi.py examples/workflows.csv
+python -m pip install -e .
 ```
 
-Write results to a file:
+The runtime has no third-party dependencies.
+
+## Commands
 
 ```bash
-python tools/workflow_roi.py examples/workflows.csv --output results.csv
+workflow-roi examples/workflows.csv
+workflow-roi examples/workflows.csv --format json --output estimate.json
+workflow-roi examples/workflows.csv --format csv --output estimate.csv
+workflow-roi workflows.json --input-format json --format text
 ```
 
-Run tests:
+You can also run without installing the console command:
 
 ```bash
-python -m unittest discover -s tests -v
+PYTHONPATH=src python -m workflow_roi examples/workflows.csv
 ```
 
-## Assumptions and limitations
+Input format is inferred from a `.csv` or `.json` extension unless `--input-format` is supplied. Output defaults to readable text; CSV and JSON are supported for further analysis.
 
-- Inputs are estimates supplied by the user, not measured performance data.
-- Frequency and time per run are assumed to remain stable over time.
-- The automatable percentage is a hypothesis that should be validated with a small pilot.
-- The model does not include maintenance, monitoring, exception handling, licensing, infrastructure, or operational risk costs.
-- Break-even is a simple time-only estimate; it is not a financial ROI calculation.
-- The tool does not recommend automating a task where doing so would create unacceptable safety, privacy, compliance, or quality risks.
+## Required input fields
 
-Use the output to decide what to investigate, not as a promise of realized savings.
+Every CSV row or JSON object must contain:
+
+| Field | Meaning |
+|---|---|
+| `task` | Non-empty workflow name |
+| `frequency_per_week` | Occurrences per week, zero or greater |
+| `minutes_per_run` | Current manual minutes per occurrence, greater than zero |
+| `hourly_rate` | Assumed value of one hour of labour |
+| `automatable_percent` | Share of task time targeted for automation, from 0 to 100 |
+| `success_rate_percent` | Automated work completed without manual fallback, from 0 to 100 |
+| `review_minutes_per_run` | Human review time per occurrence |
+| `implementation_hours` | One-time implementation effort |
+| `software_cost_per_month` | Recurring software cost |
+| `maintenance_hours_per_month` | Ongoing monthly maintenance effort |
+
+The hourly rate and software cost must use the same currency unit. The tool does not infer or convert currencies. The bundled example values are synthetic.
+
+## Output fields
+
+The report includes baseline workload, net time saved, gross monthly labour value, recurring costs, setup cost, monthly net benefit, simple payback, first-year net benefit, and first-year ROI.
+
+Payback is shown only when monthly net benefit is positive. First-year ROI is undefined where the modelled first-year investment is zero.
+
+## Validation and errors
+
+Missing, malformed, boolean, non-finite, negative, or out-of-range numeric values are rejected. Errors identify the relevant row where possible. Empty inputs and unsupported file extensions return a command-line error rather than a traceback.
+
+## Limitations
+
+The tool is a transparent planning model, not an accounting system or a forecast. It omits taxes, discount rates, opportunity cost, downtime, training, change management, incident costs, and benefits other than time. Its results depend entirely on user-supplied assumptions. Validate assumptions with a small pilot before making purchasing or staffing decisions.

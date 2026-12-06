@@ -1,22 +1,20 @@
-# Security Policy
+# Security policy
 
 ## Scope
 
-This repository is an early-stage collection of documentation and small prototypes. Security practices will evolve as the project adds features and dependencies.
+This repository contains a local command-line estimation tool. It does not currently connect to external services or transmit input files.
 
-## Reporting a concern
+## Reporting
 
-Please do not publish credentials, access tokens, private keys, personal data, or exploitable details in a public issue.
-
-Use GitHub's private vulnerability reporting feature for this repository when available. If it is not enabled, contact the repository owner through the contact information on the GitHub profile and share only the minimum information needed to begin a private discussion.
+Do not publish credentials, private keys, personal data, customer records, or exploitable details in a public issue. Use GitHub's private vulnerability reporting feature if enabled. Otherwise contact the repository owner through the public GitHub profile and share only the minimum information needed for private review.
 
 ## Current safeguards
-
-- The initial workflow estimator runs locally and uses only Python's standard library.
-- The estimator does not transmit input data to a remote service.
-- Sample data is synthetic and contains no personal or customer information.
-- Secrets and local environment files are excluded through the repository's ignore rules.
+- The runtime has no third-party dependencies.
+- Sample data is illustrative and contains no customer information.
+- Input files are processed locally.
+- CI uses read-only repository contents permissions.
+- Secrets and local environment files are excluded by .gitignore.
 
 ## Supported versions
 
-Only the current default branch is maintained at this stage. No production deployment or service-level security guarantee is claimed.
+Only the current default branch is maintained while the project is in alpha. No hosted service or production deployment is offered.

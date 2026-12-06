@@ -1,24 +1,24 @@
 # Measuring reach and impact
 
-The project is early-stage. Metrics should be recorded only when they can be checked against a source and a defined time period.
+The project is early-stage. Metrics are recorded only when they can be checked against a source and a defined time period.
 
-## Useful measures
+## Measures worth tracking
 
-| Dimension | What to record | Evidence |
+| Dimension | Measure | Evidence |
 |---|---|---|
-| Reach | Repository views and unique visitors | GitHub traffic analytics, with the reporting period |
-| Adoption | Clones, downloads, or actual tool usage | GitHub traffic or voluntarily shared, privacy-safe usage reports |
-| Community | External contributors, issues, pull requests, discussions | Public GitHub activity |
+| Reach | Repository views and unique visitors | GitHub traffic analytics, with reporting period |
+| Adoption | Clones, package downloads, or actual tool usage | GitHub traffic, registry statistics, or privacy-safe voluntary reports |
+| Community | External contributors, issues, merged pull requests | Public GitHub activity |
 | Quality | Test results, reproducible bug reports, releases | CI runs, issue history, tagged releases |
-| Practical impact | Difference between predicted and observed workflow time | Documented pilot with a clear method and consent |
+| Practical impact | Difference between estimated and observed workflow time | Documented pilot method and consented measurements |
 
 ## Reporting rules
 
 - Do not treat repository views as users or downloads.
 - Do not infer active usage from stars.
-- Distinguish self-reported results from independently verified evidence.
+- Distinguish self-reported results from independently verifiable evidence.
 - Include the date range and source for every number.
-- Report negative or inconclusive results as well as positive ones.
+- Report negative and inconclusive results alongside positive ones.
 - Do not publish private operational data or identifiable information.
 
-A metric is useful only when its definition and collection method are clear.
+A metric is useful only when its definition and collection method are clear. The project currently has no verified adoption or customer-impact figures to report.
